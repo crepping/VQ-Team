@@ -1,0 +1,18 @@
+/* Motion system for public pages and editor */
+@keyframes vq-rise{from{opacity:0;transform:translateY(28px);clip-path:inset(0 0 12% 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
+@keyframes vq-glow{0%,100%{box-shadow:0 0 0 #c8f36a00}50%{box-shadow:0 0 24px #c8f36a35}}
+@keyframes vq-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.vq-motion .vq-enter{animation:vq-rise .8s cubic-bezier(.2,.75,.2,1) both;animation-delay:var(--vq-delay,0ms)}
+.section .eyebrow,.section h2,.identity-card,.values,.grid .photo{transform-origin:bottom left}
+.section .eyebrow:before{content:'';display:inline-block;width:24px;height:2px;background:currentColor;margin-right:10px;vertical-align:middle;transform-origin:left}
+.vq-motion .vq-enter.eyebrow:before{animation:vq-line .7s .2s both}
+.btn,.admin button,.identity-card,.values span,.photo,nav a,footer a{transition:transform .3s cubic-bezier(.2,.75,.2,1),box-shadow .3s,color .3s,background .3s}
+.btn:active,button:active{transform:scale(.97)}
+.photo:focus-visible,.btn:focus-visible,nav a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.admin form{border:1px solid #ffffff20;border-radius:8px;transition:border-color .3s,box-shadow .3s}
+.admin form:focus-within{border-color:#c8f36a80;box-shadow:0 8px 30px #0003}
+.admin textarea,.admin input{transition:border-color .25s,box-shadow .25s}
+.admin textarea:focus,.admin input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px #c8f36a25}
+.admin .thumbs label{overflow:hidden;transition:transform .3s}.admin .thumbs label:hover{transform:translateY(-4px)}
+@media(hover:hover){.btn:hover,.admin button:hover{animation:vq-glow 1.6s infinite}.identity-card:hover{box-shadow:0 18px 38px #18271926}.photo:hover{box-shadow:0 16px 40px #0005}}
+@media(prefers-reduced-motion:reduce){.vq-motion .vq-enter,.section .eyebrow:before{animation:none!important}*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
